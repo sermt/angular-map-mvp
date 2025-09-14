@@ -1,0 +1,14 @@
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.group:hover {
+  .group-hover\:scale-110 {
+    transform: scale(1.1);
+  }
+}

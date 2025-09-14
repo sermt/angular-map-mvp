@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.custom-dropdown {
+  width: 200px;
+  position: absolute;
+  right: 50%;
+  transform: translateX(50%);
+  top: 0;
+  z-index: 10;
+  outline: none;
+
+  button {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border-radius: 0.5rem;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .dropdown-item {
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    background-color: #1f2937;
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border-bottom: 1px solid #374151;
+
+    &:first-child {
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+    }
+
+    &:last-child {
+      border-bottom-left-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: #374151;
+    }
+
+    &:focus {
+      background-color: #3b82f6;
+      color: white;
+      outline: none;
+    }
+
+    &:active {
+      background-color: #2563eb;
+    }
+
+    &.selected {
+      background-color: #1e40af;
+      color: white;
+    }
+
+    &.selected:hover {
+      background-color: #3b82f6;
+    }
+
+    &.highlighted {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    &.touch-active {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    &.hover-active {
+      background-color: #3b82f6;
+      color: white;
+    }
+  }
+
+  .overflow-y-auto {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

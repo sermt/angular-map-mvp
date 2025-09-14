@@ -1,0 +1,42 @@
+<!-- Suggestions Dropdown -->
+@if (showSuggestions() && suggestions().length > 0) {
+<div
+  class="absolute top-full left-0 right-0 z-50 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto"
+>
+  <div class="p-2">
+    <div class="text-xs font-medium text-gray-500 mb-2 px-2">
+      Sugerencias ({{ suggestions().length }})
+    </div>
+    @for (item of suggestions(); track item.id) {
+    <button
+      (click)="selectSuggestion(item)"
+      class="w-full flex items-center space-x-3 p-2 rounded-lg hover:bg-blue-50 transition-colors text-left group"
+      type="button"
+    >
+      <div
+        class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 transition-colors"
+      >
+        <span class="text-xs font-bold text-blue-600">{{
+          item.countryCode
+        }}</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-medium text-gray-900 truncate">
+          {{ item.countryName }}
+        </div>
+        <div class="text-xs text-gray-500 truncate">
+          {{ item.searchTerm }}
+        </div>
+      </div>
+      <div class="text-xs text-gray-400 flex-shrink-0">
+        @if (item.id.startsWith('country-')) {
+        <span class="text-green-600 font-medium">Nuevo</span>
+        } @else {
+        {{ searchHistory.formatTimestamp(item.timestamp) }}
+        }
+      </div>
+    </button>
+    }
+  </div>
+</div>
+}

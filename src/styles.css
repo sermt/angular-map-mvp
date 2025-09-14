@@ -1,0 +1,180 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+}
+
+.scrollbar-track-gray-100::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes pin-pulse {
+  0% {
+    transform: translate(-50%, -100%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -100%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100%) scale(1);
+    opacity: 0.9;
+  }
+}
+.leaflet-div-icon.pin {
+  background: transparent;
+  border: none;
+}
+.pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgb(37 99 235);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -100%);
+  animation: pin-pulse 1.5s infinite;
+}
+.pin-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.2);
+  transform: translate(-50%, -100%);
+}
+
+.pin-dot-red {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgb(239 68 68);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -100%);
+  animation: pin-pulse 1.5s infinite;
+}
+
+.pin-ring-red {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(239, 68, 68, 0.2);
+  transform: translate(-50%, -100%);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.map-container:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  .custom-marker {
+    border: 2px solid #000;
+  }
+
+  .custom-popup {
+    border: 2px solid #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob,
+  .pin-dot,
+  .pin-dot-red {
+    animation: none;
+  }
+
+  .transition-colors {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .leaflet-popup-tip {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .custom-popup {
+    font-size: 14px !important;
+  }
+
+  .leaflet-popup-close-button {
+    font-size: 18px !important;
+    padding: 8px !important;
+  }
+}

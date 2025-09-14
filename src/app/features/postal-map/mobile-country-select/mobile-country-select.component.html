@@ -1,0 +1,100 @@
+<div #dropdown id="dropdown" class="custom-dropdown relative bg-gray-800 rounded-lg shadow-lg z-40">
+  <button
+    #dropdownButton
+    id="dropdown-button"
+    type="button"
+    class="w-full px-4 py-3 bg-transparent text-white text-sm font-medium focus:outline-none rounded-lg cursor-pointer z-40 flex items-center justify-between"
+    [disabled]="loading()"
+    (focusout)="onFocusOut($event)"
+    (keydown)="onKeyDown($event)"
+    [attr.aria-label]="'Seleccionar país'"
+    [attr.aria-describedby]="'country-select-help'"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-haspopup]="'listbox'"
+    [attr.role]="'combobox'"
+  >
+    <span class="truncate">
+      @if (selectedCode()) {
+      {{ getFormattedCountryName(selectedCode()!) }} -
+      {{ getCountryCount(selectedCode()!) | number }} códigos } @else {
+      Seleccionar País }
+    </span>
+    @if (!loading()) {
+    <svg
+      class="w-4 h-4 text-gray-300 flex-shrink-0 ml-2 transition-transform duration-200"
+      [class.rotate-180]="isOpen()"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7"
+      />
+    </svg>
+    } @else {
+    <svg
+      class="w-4 h-4 text-gray-300 animate-spin flex-shrink-0 ml-2"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <circle
+        class="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        stroke-width="4"
+      />
+      <path
+        class="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+      />
+    </svg>
+    }
+  </button>
+
+  @if (isOpen()) {
+  <div
+    class="absolute top-full left-0 right-0 bg-gray-800 shadow-xl border border-gray-600 z-50 max-h-48 overflow-y-auto"
+    style="margin-top: -1px; border-top: none; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem;"
+    role="listbox"
+    [attr.aria-label]="'Lista de países disponibles'"
+    [attr.aria-activedescendant]="
+      highlightedIndex() >= 0 ? 'country-option-' + highlightedIndex() : null
+    "
+  >
+    @for (country of filtered(); track country.code; let i = $index) {
+    <button
+      type="button"
+      id="country-option-{{ i }}"
+      class="dropdown-item"
+      [class.selected]="selectedCode() === country.code"
+      [class.highlighted]="highlightedIndex() === i"
+      [attr.aria-selected]="selectedCode() === country.code"
+      [attr.aria-posinset]="i + 1"
+      [attr.aria-setsize]="filtered().length"
+      (click)="selectCountry(country.code)"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+      (mouseenter)="onMouseEnter($event)"
+      (mouseleave)="onMouseLeave($event)"
+      role="option"
+    >
+      <span class="font-medium">{{ getFormattedCountryName(country.code) }}</span>
+      <span class="text-gray-300 text-xs ml-2">{{ country.count | number }} códigos</span>
+    </button>
+    }
+  </div>
+  }
+
+  <div id="country-select-help" class="sr-only">
+    Selecciona un país para cargar códigos postales
+  </div>
+</div>
